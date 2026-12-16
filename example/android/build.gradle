@@ -21,7 +21,7 @@ allprojects {
     }
 }
 
-def pinnedKotlinStdlib = '2.1.0'
+def pinnedKotlinStdlib = '2.2.20'
 
 allprojects {
     configurations.matching { !it.name.startsWith('kotlin') }.configureEach {
