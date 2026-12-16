@@ -24,7 +24,7 @@ EULA is available at the [EULA website] [LICENSE]
 
 ```yaml
 dependencies:
-  yandex_mobileads: ^8.7.0
+  yandex_mobileads: ^8.8.0
 ```
 
 ### Mediation
@@ -40,7 +40,7 @@ You can use common mediation dependency including all adapters (recommended):
 ```groovy
 dependencies {
     // ...
-    implementation 'com.yandex.android:mobileads-mediation:8.7.0.0'
+    implementation 'com.yandex.android:mobileads-mediation:8.8.0.0'
 }
 ```
 
@@ -49,19 +49,19 @@ Or you can choose adapters manually and include only their dependencies:
 ```groovy
 dependencies {
     // ...
-    implementation 'com.yandex.android:mobileads:8.7.0'
-    implementation 'com.yandex.ads.mediation:mobileads-google-nextgen:1.6.0.0'
-    implementation 'com.yandex.ads.mediation:mobileads-inmobi:11.4.1.2'
-    implementation 'com.yandex.ads.mediation:mobileads-mytarget:5.51.2.3'
-    implementation 'com.yandex.ads.mediation:mobileads-unityads:4.20.0.2'
-    implementation 'com.yandex.ads.mediation:mobileads-applovin:13.6.4.0'
-    implementation 'com.yandex.ads.mediation:mobileads-ironsource:9.7.0.0'
-    implementation 'com.yandex.ads.mediation:mobileads-chartboost:9.14.1.0'
-    implementation 'com.yandex.ads.mediation:mobileads-pangle:8.3.0.4.0'
-    implementation 'com.yandex.ads.mediation:mobileads-tapjoy:14.8.0.2'
-    implementation 'com.yandex.ads.mediation:mobileads-vungle:7.7.9.0'
-    implementation 'com.yandex.ads.mediation:mobileads-mintegral:17.1.81.2'
-    implementation 'com.yandex.ads.mediation:mobileads-bigoads:6.2.0.0'
+    implementation 'com.yandex.android:mobileads:8.8.0'
+    implementation 'com.yandex.ads.mediation:mobileads-google-nextgen:1.6.0.1'
+    implementation 'com.yandex.ads.mediation:mobileads-inmobi:11.4.1.3'
+    implementation 'com.yandex.ads.mediation:mobileads-mytarget:5.51.2.4'
+    implementation 'com.yandex.ads.mediation:mobileads-unityads:4.20.0.3'
+    implementation 'com.yandex.ads.mediation:mobileads-applovin:13.6.4.1'
+    implementation 'com.yandex.ads.mediation:mobileads-ironsource:9.7.0.1'
+    implementation 'com.yandex.ads.mediation:mobileads-chartboost:9.14.1.1'
+    implementation 'com.yandex.ads.mediation:mobileads-pangle:8.3.0.4.1'
+    implementation 'com.yandex.ads.mediation:mobileads-tapjoy:14.8.0.3'
+    implementation 'com.yandex.ads.mediation:mobileads-vungle:7.7.9.1'
+    implementation 'com.yandex.ads.mediation:mobileads-mintegral:17.1.81.3'
+    implementation 'com.yandex.ads.mediation:mobileads-bigoads:6.2.0.1'
 }
 ```
 
@@ -144,22 +144,22 @@ You can use common mediation dependency including all adapters (recommended):
 `ios/Podfile`:
 
 ```ruby
-pod 'YandexMobileAdsMediation', '~> 8.7.0'
+pod 'YandexMobileAdsMediation', '~> 8.8.1'
 ```
 
 Or you can choose adapters manually and include only their dependencies:
 
 ```ruby
-pod 'YandexMobileAds', '~> 8.7.0'
-pod 'GoogleYandexMobileAdsAdapters', '13.11.0.0'
-pod 'InMobiYandexMobileAdsAdapters', '10.7.8.6'
-pod 'MyTargetYandexMobileAdsAdapters', '5.46.0.0'
-pod 'UnityAdsYandexMobileAdsAdapters', '4.21.0.0'
-pod 'AppLovinYandexMobileAdsAdapters', '13.6.4.2'
-pod 'IronSourceYandexMobileAdsAdapters', '9.7.0.0'
-pod 'MintegralYandexMobileAdsAdapters', '8.1.7.0'
-pod 'ChartboostYandexMobileAdsAdapters', '9.14.2.0'
-pod 'BigoADSYandexMobileAdsAdapters', '6.1.0.0'
+pod 'YandexMobileAds', '~> 8.8.1'
+pod 'GoogleYandexMobileAdsAdapters', '13.12.0.1'
+pod 'InMobiYandexMobileAdsAdapters', '11.5.0.3'
+pod 'MyTargetYandexMobileAdsAdapters', '5.46.0.3'
+pod 'UnityAdsYandexMobileAdsAdapters', '4.22.0.1'
+pod 'AppLovinYandexMobileAdsAdapters', '13.7.0.1'
+pod 'IronSourceYandexMobileAdsAdapters', '9.7.0.3'
+pod 'MintegralYandexMobileAdsAdapters', '8.1.9.1'
+pod 'ChartboostYandexMobileAdsAdapters', '9.14.2.3'
+pod 'BigoADSYandexMobileAdsAdapters', '6.1.0.3'
 ```
 
 If you plan to use AdMob, add the GADApplicationIdentifier key with your AdMob ID

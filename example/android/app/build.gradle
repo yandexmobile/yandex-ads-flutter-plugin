@@ -18,7 +18,7 @@ def flutterVersionName = '1.1.0'
 android {
     namespace = "com.yandex.mobile.ads.flutter.sample"
 
-    compileSdkVersion 35
+    compileSdkVersion 36
     ndkVersion flutter.ndkVersion
 
     compileOptions {
@@ -57,7 +57,7 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
-    implementation 'com.yandex.android:mobileads-mediation:8.7.0.0'
-    implementation 'com.yandex.ads.mediation:mobileads-appnext:2.7.6.473.27'
-    implementation 'com.yandex.ads.mediation:mobileads-tapjoy:14.8.0.2'
+    implementation 'com.yandex.android:mobileads-mediation:8.8.0.0'
+    implementation 'com.yandex.ads.mediation:mobileads-appnext:2.7.6.473.28'
+    implementation 'com.yandex.ads.mediation:mobileads-tapjoy:14.8.0.3'
 }

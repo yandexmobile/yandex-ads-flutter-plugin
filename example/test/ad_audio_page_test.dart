@@ -22,29 +22,56 @@ void main() {
 
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
-  testWidgets('opening settings makes no calls; buttons apply chosen settings',
+  testWidgets('opening settings reads SDK values; buttons apply changes',
       (tester) async {
     final calls = <MethodCall>[];
+    var muted = true;
+    var volume = 0.75;
     messenger.setMockMethodCallHandler(channel, (call) async {
       calls.add(call);
-      return null;
+      switch (call.method) {
+        case 'getAdMuted':
+          return muted;
+        case 'getAdVolume':
+          return volume;
+        case 'setAdMuted':
+          muted = call.arguments as bool;
+          return null;
+        case 'setAdVolume':
+          volume = call.arguments as double;
+          return null;
+        default:
+          fail('Unexpected method: ${call.method}');
+      }
     });
 
     await tester.pumpWidget(const MaterialApp(home: AdAudioPage()));
     await tester.pumpAndSettle();
-    expect(calls, isEmpty);
+    expect(calls.map((call) => call.method), ['getAdMuted', 'getAdVolume']);
+    expect(find.text('Muted'), findsOneWidget);
+    expect(tester.widget<Slider>(find.byType(Slider)).value, 0.75);
 
-    await tester.tap(find.text('Mute ads'));
-    await tester.pumpAndSettle();
     await tester.tap(find.text('Unmute ads'));
     await tester.pumpAndSettle();
+    expect(find.text('Unmuted'), findsOneWidget);
+    expect(tester.widget<Slider>(find.byType(Slider)).value, 0.75);
+
     tester.widget<Slider>(find.byType(Slider)).onChanged!(0.375);
     await tester.pump();
+    await tester.tap(find.text('Mute ads'));
+    await tester.pumpAndSettle();
+    expect(find.text('Muted'), findsOneWidget);
+    expect(volume, 0.75);
+    expect(tester.widget<Slider>(find.byType(Slider)).value, 0.375);
+
     await tester.tap(find.text('Apply volume'));
     await tester.pumpAndSettle();
+    expect(find.text('Muted'), findsOneWidget);
+    expect(volume, 0.375);
 
-    expect(calls.map((call) => call.method),
+    final setters = calls.where((call) => call.method.startsWith('set'));
+    expect(setters.map((call) => call.method),
         ['setAdMuted', 'setAdMuted', 'setAdVolume']);
-    expect(calls.map((call) => call.arguments), [true, false, 0.375]);
+    expect(setters.map((call) => call.arguments), [false, true, 0.375]);
   });
 }

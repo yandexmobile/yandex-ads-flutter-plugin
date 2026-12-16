@@ -19,15 +19,31 @@ class AdAudioPage extends StatefulWidget {
 
 class _AdAudioPageState extends State<AdAudioPage> {
   final _controller = YandexAds.adVolumeController;
-  double _volume = 1.0;
+  bool? _isMuted;
+  double? _volume;
+  double? _draftVolume;
   bool _busy = false;
   String? _error;
 
-  Future<void> _update(Future<void> Function() update) async {
+  @override
+  void initState() {
+    super.initState();
+    _update();
+  }
+
+  Future<void> _update([Future<void> Function()? change]) async {
     setState(() => _busy = true);
     try {
-      await update();
-      if (mounted) setState(() => _error = null);
+      await change?.call();
+      final isMuted = await _controller.isMuted;
+      final volume = await _controller.volume;
+      if (mounted) {
+        setState(() {
+          _isMuted = isMuted;
+          _volume = volume;
+          _error = null;
+        });
+      }
     } catch (error) {
       if (mounted) setState(() => _error = error.toString());
     } finally {
@@ -37,6 +53,8 @@ class _AdAudioPageState extends State<AdAudioPage> {
 
   @override
   Widget build(BuildContext context) {
+    final isMuted = _isMuted;
+    final volume = _draftVolume ?? _volume;
     return Scaffold(
       appBar: AppBar(title: const Text('Ad audio')),
       body: ListView(
@@ -47,6 +65,7 @@ class _AdAudioPageState extends State<AdAudioPage> {
             'prepared.',
           ),
           if (_error != null) Text(_error!),
+          if (isMuted != null) Text(isMuted ? 'Muted' : 'Unmuted'),
           ElevatedButton(
             onPressed:
                 _busy ? null : () => _update(() => _controller.setMuted(true)),
@@ -57,19 +76,25 @@ class _AdAudioPageState extends State<AdAudioPage> {
                 _busy ? null : () => _update(() => _controller.setMuted(false)),
             child: const Text('Unmute ads'),
           ),
-          Text('Set ad volume: ${(_volume * 100).round()}%'),
-          Slider(
-            value: _volume,
-            divisions: 100,
-            onChanged:
-                _busy ? null : (value) => setState(() => _volume = value),
-          ),
-          ElevatedButton(
-            onPressed: _busy
-                ? null
-                : () => _update(() => _controller.setVolume(_volume)),
-            child: const Text('Apply volume'),
-          ),
+          if (volume != null) ...[
+            Text('Set ad volume: ${(volume * 100).round()}%'),
+            Slider(
+              value: volume,
+              divisions: 100,
+              onChanged: _busy
+                  ? null
+                  : (value) => setState(() => _draftVolume = value),
+            ),
+            ElevatedButton(
+              onPressed: _busy
+                  ? null
+                  : () => _update(() async {
+                        await _controller.setVolume(volume);
+                        _draftVolume = null;
+                      }),
+              child: const Text('Apply volume'),
+            ),
+          ],
           const Text('Volume is preserved while muted.'),
         ],
       ),

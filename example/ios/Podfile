@@ -40,5 +40,12 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
+    # Xcode 27.2 rejects pod deployment targets below the app's iOS 15 minimum.
+    target.build_configurations.each do |config|
+      settings = config.build_settings
+      if settings['IPHONEOS_DEPLOYMENT_TARGET'].to_i < 15
+        settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
+    end
   end
 end
